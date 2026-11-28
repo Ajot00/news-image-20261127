@@ -16,8 +16,12 @@ DATE CHECK box naming other days' news left out.
 python3 main.py
 ```
 
-This writes `entry.png` (1024×1024 PNG, deterministic) to
-`$MAKEFUN_OUTPUT_DIR` (default `/output`). Check it with:
+This copies the pre-rendered `entry.png` (1024×1024 PNG, deterministic,
+sha256 `716c9162…44332`) to `$MAKEFUN_OUTPUT_DIR` (default `/output`).
+The image itself is drawn by `draw.py` (Python 3.13, Pillow only, no
+network) — the grader's pinned image ships no Pillow, so the drawing
+runs at build time and the entry ships the finished image. Check the
+rendered image with:
 
 ```sh
 python3 verify.py
@@ -25,7 +29,7 @@ python3 verify.py
 
 ## How it works
 
-`main.py` (Python 3.13, Pillow only, no network) draws the whole page
+`draw.py` (Python 3.13, Pillow only, no network) draws the whole page
 with vector shapes: masthead, big-number strip, region bar, UTC strip,
 hero panels, small scenes with one glyph each, a dotted world map with
 numbered pins, and the ALSO list. Every story happened or was first

@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import main  # noqa: E402
+import draw as main  # noqa: E402  (story spec lives in the drawing program)
 
 
 def sha(path):
