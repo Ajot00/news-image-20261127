@@ -107,24 +107,65 @@ def scene(d, box, kind):
                        (sx + w * 0.03, sy + h * 0.12)], fill=NAVY)
             d.rectangle([sx + w * 0.09, sy - h * 0.14, sx + w * 0.13, sy],
                         fill=(120, 60, 40))
-        d.arc([x0 + w * 0.55, y0 + h * 0.02, x0 + w * 0.95, y0 + h * 0.55],
-              start=200, end=340, fill=RED, width=4)
-        ax, ay = x0 + w * 0.60, y0 + h * 0.30
-        d.polygon([(ax, ay), (ax + 16, ay + 5), (ax, ay + 12)], fill=RED)
-    elif kind == "gulf":  # 3 — tanker + aircraft
-        d.rectangle(box, fill=(220, 238, 247))
+        # U-turn arrow: top semicircle + arrowhead joined at its right end
+        d.arc([x0 + w * 0.56, y0 + h * 0.04, x0 + w * 0.92, y0 + h * 0.50],
+              start=180, end=360, fill=RED, width=5)
+        ax = x0 + w * 0.92
+        ay = y0 + h * 0.27
+        d.polygon([(ax - 9, ay - 3), (ax + 9, ay - 3), (ax, ay + 13)], fill=RED)
+    elif kind == "gulf":  # 3 — bright tanker + aircraft (rev1: no dark silhouette)
+        d.rectangle(box, fill=(214, 234, 246))
+        # sun + clouds (bright sky)
+        d.ellipse([x0 + w * 0.06, y0 + h * 0.06, x0 + w * 0.16, y0 + h * 0.20],
+                  fill=(252, 222, 120))
+        d.ellipse([x0 + w * 0.30, y0 + h * 0.08, x0 + w * 0.52, y0 + h * 0.20],
+                  fill=(255, 255, 255))
+        d.ellipse([x0 + w * 0.40, y0 + h * 0.14, x0 + w * 0.58, y0 + h * 0.26],
+                  fill=(255, 255, 255))
         d.rectangle([x0, y0 + h * 0.58, x1, y1], fill=SEA)
-        d.polygon([(x0 + w * 0.10, y0 + h * 0.62), (x0 + w * 0.88, y0 + h * 0.62),
-                   (x0 + w * 0.82, y0 + h * 0.80), (x0 + w * 0.16, y0 + h * 0.80)],
-                  fill=(122, 59, 46))
-        d.rectangle([x0 + w * 0.62, y0 + h * 0.46, x0 + w * 0.78, y0 + h * 0.62],
-                    fill=(240, 240, 235))
-        d.rectangle([x0 + w * 0.30, y0 + h * 0.52, x0 + w * 0.38, y0 + h * 0.62],
-                    fill=(200, 200, 190))
-        px, py = x0 + w * 0.55, y0 + h * 0.16
-        d.ellipse([px, py, px + w * 0.30, py + h * 0.10], fill=(90, 96, 104))
-        d.polygon([(px + w * 0.10, py + h * 0.05), (px + w * 0.20, py - h * 0.08),
-                   (px + w * 0.24, py + h * 0.05)], fill=(90, 96, 104))
+        # white wave lines
+        for wy, wx0, wx1 in [(0.62, 0.04, 0.30), (0.70, 0.55, 0.82),
+                             (0.86, 0.10, 0.42), (0.92, 0.60, 0.92)]:
+            d.line([(x0 + w * wx0, y0 + h * wy), (x0 + w * wx1, y0 + h * wy)],
+                   fill=(255, 255, 255), width=2)
+        # tanker hull: bright red-orange with white waterline stripe
+        d.polygon([(x0 + w * 0.08, y0 + h * 0.64), (x0 + w * 0.90, y0 + h * 0.64),
+                   (x0 + w * 0.84, y0 + h * 0.82), (x0 + w * 0.14, y0 + h * 0.82)],
+                  fill=(205, 80, 45))
+        d.polygon([(x0 + w * 0.08, y0 + h * 0.64), (x0 + w * 0.90, y0 + h * 0.64),
+                   (x0 + w * 0.885, y0 + h * 0.69),
+                   (x0 + w * 0.095, y0 + h * 0.69)],
+                  fill=(255, 255, 255))
+        # container stacks in bright colours
+        for cx0, col in [(0.16, (40, 110, 180)), (0.32, (60, 150, 90)),
+                         (0.48, (240, 200, 60))]:
+            d.rectangle([x0 + w * cx0, y0 + h * 0.52, x0 + w * (cx0 + 0.13),
+                         y0 + h * 0.64], fill=col, outline=(255, 255, 255),
+                        width=1)
+        # cream superstructure + funnel with white band
+        d.rectangle([x0 + w * 0.66, y0 + h * 0.46, x0 + w * 0.82, y0 + h * 0.64],
+                    fill=(245, 240, 225), outline=(150, 140, 120), width=1)
+        for wy in range(2):
+            d.rectangle([x0 + w * 0.68, y0 + h * (0.50 + wy * 0.06),
+                         x0 + w * 0.80, y0 + h * (0.53 + wy * 0.06)],
+                        fill=(60, 80, 100))
+        d.rectangle([x0 + w * 0.84, y0 + h * 0.44, x0 + w * 0.88, y0 + h * 0.64],
+                    fill=(200, 60, 40))
+        d.rectangle([x0 + w * 0.84, y0 + h * 0.50, x0 + w * 0.88, y0 + h * 0.54],
+                    fill=(255, 255, 255))
+        # aircraft: white fuselage + wings, dark outline
+        px, py = x0 + w * 0.42, y0 + h * 0.22
+        d.ellipse([px, py, px + w * 0.34, py + h * 0.10], fill=(255, 255, 255),
+                  outline=INK, width=1)
+        d.polygon([(px + w * 0.12, py + h * 0.04), (px + w * 0.18, py - h * 0.10),
+                   (px + w * 0.23, py + h * 0.04)], fill=(255, 255, 255),
+                  outline=INK)
+        d.polygon([(px + w * 0.14, py + h * 0.06), (px + w * 0.20, py + h * 0.20),
+                   (px + w * 0.25, py + h * 0.06)], fill=(255, 255, 255),
+                  outline=INK)
+        d.ellipse([px + w * 0.28, py + h * 0.02, px + w * 0.32, py + h * 0.08],
+                  fill=(120, 160, 200))
+        # red hit badge at the stern
         rx, ry = x0 + w * 0.86, y0 + h * 0.70
         d.ellipse([rx - 9, ry - 9, rx + 9, ry + 9], outline=RED, width=3)
         d.ellipse([rx - 3, ry - 3, rx + 3, ry + 3], fill=RED)
@@ -367,11 +408,11 @@ ALSO = [
 
 KPI = [
     ("13", "soldiers killed in Niger"),
-    ("123", "Mackenzie verdict counts"),
+    ("123", "manslaughter counts"),
     ("+3.74%", "Shanghai stocks jump"),
     ("164", "people freed in Delhi"),
     ("65", "NZ seats of 130, one short"),
-    ("20%", "gas LNG must reserve"),
+    ("20%", "LNG for home use"),
 ]
 
 REGIONS = [("N. AMERICA", 5, (51, 86, 107)), ("EUROPE", 10, (138, 90, 43)),
@@ -401,13 +442,13 @@ MAP_PINS = [  # (num, lon, lat, label, dx, dy) — dx/dy nudge pins apart where
     (4, 34.5, 31.5, "Gaza", 3, 10),
     (5, 39.7, -4.0, "Mombasa", 0, 0),
     (6, 30.5, 50.5, "Kyiv", 11, -9),
-    (7, 3.9, 13.8, "Sanam", 0, 0),
-    (8, -18.0, 27.7, "El Hierro", -5, 0),
-    (9, -74.0, 40.7, "New York", 9, -7),
+    (7, 3.9, 13.8, "Sanam", 0, 12),
+    (8, -18.0, 27.7, "El Hierro", -12, 8),
+    (9, -74.0, 40.7, "New York", 14, 2),
     (10, 44.4, 33.3, "Baghdad", 13, 1),
-    (11, -75.7, 45.4, "Ottawa", 1, -13),
+    (11, -75.7, 45.4, "Ottawa", 2, -14),
     (12, -3.7, 40.4, "Madrid", -13, 3),
-    (13, 174.8, -41.3, "Wellington", 0, 0),
+    (13, 174.8, -41.3, "Wellington", -4, 0),
 ]
 
 CONTINENTS = [
